@@ -24,20 +24,16 @@ body {
 :focus-visible { outline: 1px solid #f3f3f3; outline-offset: 3px; }
 section[id], [id='price'] { scroll-margin-top: 80px; }
 
-/* Плёночное зерно: статичная SVG-текстура, рендерится один раз и не пересчитывается при скролле */
+/* Плёночное зерно: PNG-тайл без SVG-фильтров и blend-режимов, рисуется одинаково во всех WebView. Сила — opacity */
 .grain {
   position: fixed;
   inset: 0;
   z-index: 50;
   pointer-events: none;
-  opacity: 0.32;
-  /* overlay на почти чёрном фоне зерна не даёт (2·фон·шум ≈ 0), поэтому screen */
-  mix-blend-mode: screen;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='3.2' intercept='-1.35'/%3E%3CfeFuncG type='linear' slope='3.2' intercept='-1.35'/%3E%3CfeFuncB type='linear' slope='3.2' intercept='-1.35'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 240px 240px;
+  opacity: 0.22;
+  background: url('./grain.png') 0 0 / 160px 160px;
 }
 
-@keyframes fade-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 /* Плавное появление второстепенных крупных текстов при прокрутке (класс .in ставит App) */
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
 .reveal.in { opacity: 1; transform: none; }
