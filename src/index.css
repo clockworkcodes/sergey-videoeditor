@@ -1,0 +1,53 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --color-bg: #0b0b0b;
+  --color-fg: #f3f3f3;
+  --color-muted: #8a8a8a;
+  --color-line: rgb(255 255 255 / 0.12);
+  --color-reel: #5a9ec2;
+  --animate-spin-slow: spin 18s linear infinite;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  background: var(--color-bg);
+}
+body {
+  @apply bg-bg text-fg font-mono font-light antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+::selection { background: #f3f3f3; color: #0b0b0b; }
+:focus-visible { outline: 1px solid #f3f3f3; outline-offset: 3px; }
+section[id], [id='price'] { scroll-margin-top: 80px; }
+
+/* Плёночное зерно: статичная SVG-текстура, рендерится один раз и не пересчитывается при скролле */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.1;
+  /* overlay на почти чёрном фоне зерна не даёт (2·фон·шум ≈ 0), поэтому screen */
+  mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2' intercept='-.5'/%3E%3CfeFuncG type='linear' slope='2' intercept='-.5'/%3E%3CfeFuncB type='linear' slope='2' intercept='-.5'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
+}
+
+@keyframes fade-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+/* Плавное появление второстепенных крупных текстов при прокрутке (класс .in ставит App) */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+.fade-in { animation: fade-in .5s cubic-bezier(.2,.7,.2,1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
