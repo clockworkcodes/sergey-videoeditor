@@ -27,11 +27,20 @@ section[id], [id='price'] { scroll-margin-top: 80px; }
 /* Плёночное зерно: PNG-тайл без SVG-фильтров и blend-режимов, рисуется одинаково во всех WebView. Сила — opacity */
 .grain {
   position: fixed;
-  inset: 0;
+  inset: -160px; /* запас на сдвиг анимации */
   z-index: 50;
   pointer-events: none;
-  opacity: 0.22;
+  opacity: 0.1;
   background: url('./grain.png') 0 0 / 160px 160px;
+  animation: grain 0.6s steps(1) infinite; /* только transform: без перерисовки */
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  16% { transform: translate(-53px, 31px); }
+  33% { transform: translate(71px, -47px); }
+  50% { transform: translate(-97px, -83px); }
+  66% { transform: translate(43px, 101px); }
+  83% { transform: translate(113px, 61px); }
 }
 
 /* Плавное появление второстепенных крупных текстов при прокрутке (класс .in ставит App) */
